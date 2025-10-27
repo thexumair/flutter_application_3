@@ -1,0 +1,116 @@
+This file tells Git to ignore temporary files.
+
+It is essential for a clean Flutter project.
+
+General
+
+.DS_Store
+.idea
+.vscode
+build/
+.dart_tool/
+
+Generated files
+
+lib/models/chat_message.g.dart
+*.g.dart
+
+Sensitive
+
+.env
+
+Flutter/Dart
+
+.flutter-plugins
+.flutter-plugins-dependencies
+.packages
+.pub-cache/
+.pub/
+
+IDE files
+
+*.iml
+*.ipr
+*.iws
+
+Android
+
+android/app/build/
+android/.gradle/
+android/gradle/
+android/gradlew
+android/gradlew.bat
+android/local.properties
+android/key.properties
+
+iOS
+
+ios/build/
+ios/Pods/
+ios/Runner.xcworkspace/
+ios/Runner.xcodeproj/project.xcworkspace/
+ios/Runner.xcodeproj/xcuserdata/
+ios/.symlinks/
+ios/Flutter/App.framework
+ios/Flutter/Flutter.framework
+ios/Flutter/Generated.xcconfig
+ios/Flutter/podfile.lock
+ios/Flutter/GeneratedPluginRegistrant.*
+
+Build artifacts
+
+*.apk
+*.aab
+*.ipa
+*.app
+
+
+---
+
+### **Part 2: Uploading to GitHub (Choose One Method)**
+
+Now that your `.gitignore` file is saved, you can upload your code.
+
+#### Method 1: Using the VS Code UI (Easiest)
+
+1.  **Go to GitHub.com:** Create a new, **empty** repository.  Give it a name (like "ai-chatbot-app") and click "Create repository". **Do not** add a README or `.gitignore` on the website.
+2.  **Go to VS Code:** Click on the "Source Control" tab on the left-hand side (it looks like three dots with branches). 
+3.  **Initialize:** Click the "**Initialize Repository**" button.
+4.  **Commit:**
+    * It will show all your files. All the temporary files (like `build/` and `.dart_tool/`) should be gone *because* of the `.gitignore` file.
+    * In the "Message" box at the top, type a message like: **`Initial commit`**
+    * Click the **Checkmark icon** (Commit) to save your changes.
+5.  **Publish:**
+    * A new button should appear: "**Publish Branch**". Click it.
+    * It will ask you to connect to GitHub and find your new repository (e.g., "ai-chatbot-app").
+    * Follow the prompts, and it will upload all your code for you!
+
+#### Method 2: Using the Terminal (The 'Git' Way)
+
+If you prefer the terminal, it's just a few commands.
+
+1.  **Go to GitHub.com:** Create a new, **empty** repository (just like step 1 above). Copy the repository's `.git` URL. It will look like this:
+    `https://github.com/your-username/ai-chatbot-app.git`
+2.  **Open the Terminal in VS Code:**
+    * Press `Ctrl + \`` (the backtick key, next to `1`)
+3.  **Type these commands,** pressing Enter after each one:
+
+    ```sh
+    # 1. Initialize Git in your folder
+    git init
+    
+    # 2. Add all your code (it will respect the .gitignore)
+    git add .
+    
+    # 3. Save your code with a message
+    git commit -m "Initial project setup"
+    
+    # 4. (Recommended) Make sure your main branch is called "main"
+    git branch -M main
+    
+    # 5. Link your local folder to your GitHub repository
+    # (PASTE YOUR URL from GitHub.com here)
+    git remote add origin https://github.com/your-username/ai-chatbot-app.git
+    
+    # 6. Push (upload) your code!
+    git push -u origin main
